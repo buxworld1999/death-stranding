@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import hero_banner, order_status_badge, rank_badge %}
+
+{% block title %}{{ character.name }}{% endblock %}
+
+{% block hero %}
+  {{ hero_banner(
+      character.faction ~ " // " ~ character.alias,
+      character.name,
+      "Interpretado por " ~ character.actor ~ " — “" ~ character.iconic_quote ~ "”",
+      url_for('characters_web.list_view'),
+      "← Volver a Personajes"
+  ) }}
+{% endblock %}
+
+{% block content %}
+<div class="grid-2">
+  <section class="panel panel-highlight">
+    <h2 class="section-title">
+      <span>Perfil Biométrico y DOOMS</span>
+      <a href="{{ url_for('characters_api.get_character', character_id=character.id) }}" target="_blank" rel="noopener" class="badge badge-gold">JSON API</a>
+    </h2>
+    <p>{{ character.short_bio }}</p>
+
+    <div class="tag-list" style="margin: 1rem 0;">
+      {% if character.has_dooms %}
+        <span class="badge badge-gold">Síndrome DOOMS Nivel {{ character.dooms_level }}</span>
+      {% else %}
+        <span class="badge badge-muted">Sin DOOMS</span>
+      {% endif %}
+      {% if character.is_repatriate %}
+        <span class="badge badge-green">Repatriado</span>
+      {% endif %}
+      {% if character.has_chiral_allergy %}
+        <span class="badge badge-cyan">Alergia Quiral Positiva</span>
+      {% endif %}
+    </div>
+
+    <p class="card-meta">
+      <strong>Instalación base:</strong>
+      {% if base_facility %}
+        <a href="{{ url_for('facilities_web.detail_view', facility_id=base_facility.id) }}">{{ base_facility.name }}</a>
+      {% else %}
+        Nómada / Sin base asignada
+      {% endif %}
+      <br>
+      <strong>Primera aparición:</strong>
+      <a href="{{ url_for('dashboard_web.episode_detail', episode_id=first_episode.id) }}">
+        Episodio {{ first_episode.number }}: {{ first_episode.title }}
+      </a>
+    </p>
+
+    <h3 style="font-size: 0.95rem; margin-top: 1.1rem;">Habilidades DOOMS Registradas</h3>
+    {% if character.dooms_abilities %}
+      <ul style="margin: 0.4rem 0 0; padding-left: 1.2rem;">
+        {% for ability in character.dooms_abilities %}
+          <li>{{ ability }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="card-meta">Este personaje no presenta habilidades sobrenaturales DOOMS.</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">
+      <span>Pedidos Asociados ({{ related_orders | length }})</span>
+      <a href="{{ url_for('characters_api.list_character_orders', character_id=character.id) }}" target="_blank" rel="noopener" class="badge badge-cyan">JSON /orders</a>
+    </h2>
+    {% for ord in related_orders %}
+      {% set orig = facilities_map.get(ord.origin_facility_id) %}
+      {% set dest = facilities_map.get(ord.destination_facility_id) %}
+      <div style="padding: 0.75rem 0; border-bottom: 1px solid var(--border-subtle);">
+        <div style="display: flex; justify-content: space-between; gap: 0.5rem;">
+          <a href="{{ url_for('orders_web.detail_view', order_id=ord.id) }}">
+            <strong>{{ ord.order_code }} — {{ ord.title }}</strong>
+          </a>
+          {{ order_status_badge(ord.status) }}
+        </div>
+        <div class="card-meta" style="margin-top: 0.25rem;">
+          Rol:
+          {% if ord.porter_character_id == character.id %}<strong>Portador</strong>{% endif %}
+          {% if ord.requester_character_id == character.id %}<strong>Solicitante</strong>{% endif %}
+          · {{ orig.name if orig else ord.origin_facility_id }} → {{ dest.name if dest else ord.destination_facility_id }}
+          · {{ rank_badge(ord.rank) }}
+        </div>
+      </div>
+    {% else %}
+      <p class="card-meta">No existen pedidos asociados actualmente a este personaje.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

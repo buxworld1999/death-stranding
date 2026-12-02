@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import hero_banner, order_status_badge, rank_badge, empty_state, pagination_bar %}
+
+{% block title %}Terminal de Pedidos Bridges{% endblock %}
+
+{% block hero %}
+  {{ hero_banner(
+      "LOGÍSTICA Y TRANSPORTE DE LAS UCA",
+      "Terminal de Pedidos y Entregas",
+      "Filtra encargos por estado, región, fragilidad, peligros de ruta (BTs/Declive) o registra una nueva entrega.",
+      url_for('orders_web.create_view'),
+      "+ Nuevo Pedido Bridges"
+  ) }}
+{% endblock %}
+
+{% block content %}
+<form method="get" action="{{ url_for('orders_web.list_view') }}" class="filter-bar">
+  <div class="form-group">
+    <label for="status">Estado</label>
+    <select id="status" name="status">
+      <option value="">Todos</option>
+      {% for key, label in order_status_labels.items() %}
+        <option value="{{ key }}" {% if filters.status == key %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="type">Tipo</label>
+    <select id="type" name="type">
+      <option value="">Todos</option>
+      {% for key, label in order_type_labels.items() %}
+        <option value="{{ key }}" {% if filters.type == key %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="region">Región</label>
+    <select id="region" name="region">
+      <option value="">Todas</option>
+      <option value="eastern" {% if filters.region == "eastern" %}selected{% endif %}>Región Este</option>
+      <option value="central" {% if filters.region == "central" %}selected{% endif %}>Región Central</option>
+      <option value="western" {% if filters.region == "western" %}selected{% endif %}>Región Oeste</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="bt_zone">Zona BT</label>
+    <select id="bt_zone" name="bt_zone">
+      <option value="">Todas</option>
+      <option value="true" {% if filters.bt_zone == "true" %}selected{% endif %}>Con riesgo BT</option>
+      <option value="false" {% if filters.bt_zone == "false" %}selected{% endif %}>Sin BTs</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="sort_by">Ordenar por</label>
+    <select id="sort_by" name="sort_by">
+      <option value="created_at" {% if filters.sort_by == "created_at" %}selected{% endif %}>Fecha creación</option>
+      <option value="cargo_weight_kg" {% if filters.sort_by == "cargo_weight_kg" %}selected{% endif %}>Peso (kg)</option>
+      <option value="likes" {% if filters.sort_by == "likes" %}selected{% endif %}>Likes</option>
+    </select>
+  </div>
+  <div style="display: flex; gap: 0.5rem;">
+    <button type="submit" class="btn">Aplicar</button>
+    <a href="{{ url_for('orders_web.list_view') }}" class="btn btn-ghost">Reiniciar</a>
+  </div>
+</form>
+
+{% if orders %}
+  <div class="panel">
+    <div class="table-wrap">
+      <table class="uca-table">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Encargo</th>
+            <th>Tipo</th>
+            <th>Origen → Destino</th>
+            <th>Carga</th>
+            <th>Peligros</th>
+            <th>Estado</th>
+            <th>Rango</th>
+            <th>Likes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ord in orders %}
+            {% set orig = facilities_map.get(ord.origin_facility_id) %}
+            {% set dest = facilities_map.get(ord.destination_facility_id) %}
+            <tr>
+              <td><code>{{ ord.order_code }}</code></td>
+              <td><a href="{{ url_for('orders_web.detail_view', order_id=ord.id) }}"><strong>{{ ord.title }}</strong></a></td>
+              <td><span class="badge badge-muted">{{ ord.type | order_type_es }}</span></td>
+              <td class="card-meta">
+                {{ orig.name if orig else ord.origin_facility_id }} →
+                {{ dest.name if dest else ord.destination_facility_id }}
+              </td>
+              <td>{{ ord.cargo_weight_kg | kg }} ({{ ord.cargo_units }} u.)</td>
+              <td>
+                <div class="tag-list">
+                  {% if ord.route_hazards.bt_zone %}
+                    <span class="badge badge-red">BTs</span>
+                  {% endif %}
+                  {% if ord.route_hazards.mule_or_terrorist_zone %}
+                    <span class="badge badge-gold">MULE/Demens</span>
+                  {% endif %}
+                  <span class="badge badge-muted">Declive: {{ ord.route_hazards.timefall_risk | danger_es }}</span>
+                </div>
+              </td>
+              <td>{{ order_status_badge(ord.status) }}</td>
+              <td>{{ rank_badge(ord.rank) }}</td>
+              <td><strong>{{ ord.likes }}</strong></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% else %}
+  {{ empty_state("No hay pedidos que coincidan", "Cambia los criterios de búsqueda o crea un nuevo pedido en la terminal.", url_for('orders_web.list_view')) }}
+{% endif %}
+
+{{ pagination_bar(meta, "orders_web.list_view", filters) }}
+{% endblock %}

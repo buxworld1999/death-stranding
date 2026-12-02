@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import hero_banner, order_status_badge, rank_badge %}
+
+{% block title %}Pedido {{ order.order_code }}{% endblock %}
+
+{% block hero %}
+  {{ hero_banner(
+      order.order_code ~ " // " ~ (order.type | order_type_es) ~ " // " ~ (order.region | region_es),
+      order.title,
+      order.description,
+      url_for('orders_web.list_view'),
+      "← Volver a Terminal"
+  ) }}
+{% endblock %}
+
+{% block content %}
+<div class="grid-2">
+  <section class="panel panel-highlight">
+    <h2 class="section-title">
+      <span>Manifiesto de Carga y Ruta</span>
+      <a href="{{ url_for('orders_api.get_order', order_id=order.id) }}" target="_blank" rel="noopener" class="badge badge-gold">JSON API</a>
+    </h2>
+
+    <div class="tag-list" style="margin-bottom: 1rem;">
+      {{ order_status_badge(order.status) }}
+      {{ rank_badge(order.rank) }}
+      <span class="badge badge-cyan">Fragilidad: {{ order.fragility | fragility_es }}</span>
+      <span class="badge badge-gold">Likes: {{ order.likes }}</span>
+    </div>
+
+    <p>
+      <strong>Origen:</strong>
+      <a href="{{ url_for('facilities_web.detail_view', facility_id=origin.id) }}">{{ origin.name }}</a>
+      <br>
+      <strong>Destino:</strong>
+      <a href="{{ url_for('facilities_web.detail_view', facility_id=destination.id) }}">{{ destination.name }}</a>
+      <br>
+      <strong>Carga:</strong> {{ order.cargo_weight_kg | kg }} distribuidos en {{ order.cargo_units }} contenedores
+      <br>
+      <strong>Daño registrado:</strong> {{ order.damage_percent }}%
+      <br>
+      <strong>Solicitante:</strong>
+      {% if requester %}
+        <a href="{{ url_for('characters_web.detail_view', character_id=requester.id) }}">{{ requester.name }}</a>
+      {% else %}
+        Terminal automatizada UCA
+      {% endif %}
+      <br>
+      <strong>Portador:</strong>
+      {% if porter %}
+        <a href="{{ url_for('characters_web.detail_view', character_id=porter.id) }}">{{ porter.name }}</a>
+      {% else %}
+        Sin asignar
+      {% endif %}
+    </p>
+
+    <div style="margin-top: 1rem;">
+      <strong style="font-size: 0.82rem; color: var(--text-muted);">PELIGROS EN LA RUTA:</strong>
+      <div class="tag-list" style="margin-top: 0.4rem;">
+        <span class="badge badge-muted">Declive: {{ order.route_hazards.timefall_risk | danger_es }}</span>
+        {% if order.route_hazards.bt_zone %}
+          <span class="badge badge-red">Presencia de BTs</span>
+        {% else %}
+          <span class="badge badge-green">Libre de BTs</span>
+        {% endif %}
+        {% if order.route_hazards.mule_or_terrorist_zone %}
+          <span class="badge badge-gold">Campamento MULE / Homo Demens</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <p class="card-meta" style="margin-top: 1rem;">
+      Creado: {{ order.created_at }}
+      {% if order.delivered_at %} · Entregado: {{ order.delivered_at }}{% endif %}
+    </p>
+  </section>
+
+  <div>
+    <section class="panel">
+      <h2 class="section-title">Actualizar Entrega y Calcular Rango (Regla 5.2)</h2>
+      <form method="post" action="{{ url_for('orders_web.update_action', order_id=order.id) }}">
+        <div class="grid-2" style="margin-bottom: 0.75rem;">
+          <div class="form-group">
+            <label for="status">Estado del pedido</label>
+            <select id="status" name="status">
+              {% for key, label in order_status_labels.items() %}
+                <option value="{{ key }}" {% if order.status == key %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="damage_percent">Daño de carga (0 - 100%)</label>
+            <input id="damage_percent" type="number" step="1" min="0" max="100" name="damage_percent" value="{{ order.damage_percent }}">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 0.9rem;">
+          <label for="porter_character_id">Portador responsable</label>
+          <select id="porter_character_id" name="porter_character_id">
+            <option value="">-- Sin asignar --</option>
+            {% for ch in characters %}
+              <option value="{{ ch.id }}" {% if order.porter_character_id == ch.id %}selected{% endif %}>{{ ch.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="btn">Guardar Estado / Entregar Carga</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Social Strand System — Enviar Likes (Regla 5.3)</h2>
+      {% if order.status == "delivered" %}
+        <form method="post" action="{{ url_for('orders_web.like_action', order_id=order.id) }}" style="display: flex; gap: 0.65rem; align-items: flex-end; flex-wrap: wrap;">
+          <div class="form-group">
+            <label for="amount">Cantidad de Likes (1 a 100)</label>
+            <input id="amount" type="number" name="amount" min="1" max="100" value="25" required>
+          </div>
+          <button type="submit" class="btn btn-gold">👍 Enviar Likes al Portador</button>
+        </form>
+      {% else %}
+        <p class="card-meta" style="margin: 0;">
+          El envío de Likes se habilita únicamente cuando el pedido alcanza el estado <strong>Entregado</strong>.
+        </p>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Cancelación de Encargo</h2>
+      <form method="post" action="{{ url_for('orders_web.delete_action', order_id=order.id) }}">
+        <button type="submit" class="btn btn-danger">Cancelar y Eliminar Pedido</button>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import hero_banner %}
+
+{% block title %}Registrar Nuevo Pedido{% endblock %}
+
+{% block hero %}
+  {{ hero_banner(
+      "TERMINAL LOGÍSTICA BRIDGES",
+      "Registrar Nuevo Pedido de Entrega",
+      "Valida ruta distinta entre instalaciones, peso > 0 kg y condiciones de riesgo en el trayecto.",
+      url_for('orders_web.list_view'),
+      "← Volver a Pedidos"
+  ) }}
+{% endblock %}
+
+{% block content %}
+<section class="panel panel-highlight">
+  <form method="post" action="{{ url_for('orders_web.create_view') }}">
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="title">Título del pedido *</label>
+        <input id="title" type="text" name="title" required value="{{ form_data.get('title', '') }}" placeholder="Ej. Suministros quirales urgentes">
+      </div>
+      <div class="form-group">
+        <label for="type">Tipo de encargo *</label>
+        <select id="type" name="type">
+          {% for key, label in order_type_labels.items() %}
+            <option value="{{ key }}" {% if form_data.get('type', 'standard') == key %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 1rem;">
+      <label for="description">Descripción detallada de la carga *</label>
+      <textarea id="description" name="description" rows="3" required placeholder="Describe los contenedores y requisitos de transporte...">{{ form_data.get('description', '') }}</textarea>
+    </div>
+
+    <div class="grid-4">
+      <div class="form-group">
+        <label for="cargo_weight_kg">Peso total (kg) *</label>
+        <input id="cargo_weight_kg" type="number" step="0.5" min="0.5" name="cargo_weight_kg" required value="{{ form_data.get('cargo_weight_kg', '45.0') }}">
+      </div>
+      <div class="form-group">
+        <label for="cargo_units">Cantidad de cajas *</label>
+        <input id="cargo_units" type="number" step="1" min="1" name="cargo_units" required value="{{ form_data.get('cargo_units', '3') }}">
+      </div>
+      <div class="form-group">
+        <label for="fragility">Fragilidad *</label>
+        <select id="fragility" name="fragility">
+          {% for key, label in fragility_labels.items() %}
+            <option value="{{ key }}" {% if form_data.get('fragility', 'medium') == key %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="region">Región de ruta *</label>
+        <select id="region" name="region">
+          <option value="eastern" {% if form_data.get('region') == 'eastern' %}selected{% endif %}>Región Este</option>
+          <option value="central" {% if form_data.get('region', 'central') == 'central' %}selected{% endif %}>Región Central</option>
+          <option value="western" {% if form_data.get('region') == 'western' %}selected{% endif %}>Región Oeste</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="origin_facility_id">Instalación de origen *</label>
+        <select id="origin_facility_id" name="origin_facility_id" required>
+          {% for fac in facilities %}
+            <option value="{{ fac.id }}" {% if form_data.get('origin_facility_id') == fac.id %}selected{% endif %}>
+              {{ fac.name }} ({{ fac.region | region_es }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="destination_facility_id">Instalación de destino (distinta al origen) *</label>
+        <select id="destination_facility_id" name="destination_facility_id" required>
+          {% for fac in facilities %}
+            <option value="{{ fac.id }}" {% if form_data.get('destination_facility_id', facilities[1].id if facilities|length > 1 else '') == fac.id %}selected{% endif %}>
+              {{ fac.name }} ({{ fac.region | region_es }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="form-group">
+        <label for="requester_character_id">Solicitante (opcional)</label>
+        <select id="requester_character_id" name="requester_character_id">
+          <option value="">-- Terminal automática --</option>
+          {% for ch in characters %}
+            <option value="{{ ch.id }}" {% if form_data.get('requester_character_id') == ch.id %}selected{% endif %}>{{ ch.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="porter_character_id">Portador asignado (opcional)</label>
+        <select id="porter_character_id" name="porter_character_id">
+          <option value="">-- Sin asignar --</option>
+          {% for ch in characters %}
+            <option value="{{ ch.id }}" {% if form_data.get('porter_character_id', 'char-sam') == ch.id %}selected{% endif %}>{{ ch.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="timefall_risk">Riesgo de Declive (Timefall)</label>
+        <select id="timefall_risk" name="timefall_risk">
+          <option value="low">Bajo</option>
+          <option value="medium" selected>Medio</option>
+          <option value="high">Alto</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin: 0.75rem 0 1.25rem; display: flex; gap: 1.5rem; flex-wrap: wrap;">
+      <label class="checkbox-row">
+        <input type="checkbox" name="bt_zone" {% if form_data.get('bt_zone') %}checked{% endif %}>
+        <span>Ruta atraviesa zona de Entes Varados (BTs)</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" name="mule_or_terrorist_zone" {% if form_data.get('mule_or_terrorist_zone') %}checked{% endif %}>
+        <span>Territorio hostil de MULEs / Homo Demens</span>
+      </label>
+    </div>
+
+    <button type="submit" class="btn btn-gold">Emitir Pedido en Red Quiral</button>
+  </form>
+</section>
+{% endblock %}

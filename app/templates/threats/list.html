@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import hero_banner, danger_badge, empty_state, pagination_bar %}
+
+{% block title %}BTs y Enemigos{% endblock %}
+
+{% block hero %}
+  {{ hero_banner(
+      "INTELIGENCIA TÁCTICA ODRADEK",
+      "Entes Varados (BTs), MULEs y Homo Demens",
+      "Analiza comportamiento en campo, regiones de actividad, puntos débiles y recompensa en cristales quirales."
+  ) }}
+{% endblock %}
+
+{% block content %}
+<form method="get" action="{{ url_for('threats_web.list_view') }}" class="filter-bar">
+  <div class="form-group">
+    <label for="search">Buscar amenaza</label>
+    <input id="search" type="text" name="search" value="{{ filters.search }}" placeholder="Nombre o patrón...">
+  </div>
+  <div class="form-group">
+    <label for="category">Categoría</label>
+    <select id="category" name="category">
+      <option value="">Todas</option>
+      {% for key, label in threat_category_labels.items() %}
+        <option value="{{ key }}" {% if filters.category == key %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="danger_level">Nivel de peligro</label>
+    <select id="danger_level" name="danger_level">
+      <option value="">Todos</option>
+      {% for key, label in danger_level_labels.items() %}
+        <option value="{{ key }}" {% if filters.danger_level == key %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="region">Región</label>
+    <select id="region" name="region">
+      <option value="">Todas</option>
+      <option value="eastern" {% if filters.region == "eastern" %}selected{% endif %}>Región Este</option>
+      <option value="central" {% if filters.region == "central" %}selected{% endif %}>Región Central</option>
+      <option value="western" {% if filters.region == "western" %}selected{% endif %}>Región Oeste</option>
+    </select>
+  </div>
+  <div style="display: flex; gap: 0.5rem;">
+    <button type="submit" class="btn">Filtrar</button>
+    <a href="{{ url_for('threats_web.list_view') }}" class="btn btn-ghost">Limpiar</a>
+  </div>
+</form>
+
+{% if threats %}
+  <div class="grid-3">
+    {% for th in threats %}
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <span class="badge badge-muted">{{ th.category | threat_category_es }}</span>
+            {{ danger_badge(th.danger_level) }}
+          </div>
+          <h2 class="card-title" style="margin-top: 0.65rem;">
+            <a href="{{ url_for('threats_web.detail_view', threat_id=th.id) }}">{{ th.name }}</a>
+          </h2>
+          <p style="font-size: 0.88rem; margin: 0.45rem 0;">{{ th.behavior }}</p>
+        </div>
+        <div style="border-top: 1px solid var(--border-subtle); padding-top: 0.65rem; display: flex; justify-content: space-between; align-items: center;">
+          <span class="card-meta">Cristales quirales: <strong>{{ th.chiral_crystal_reward }}</strong></span>
+          <a href="{{ url_for('threats_web.detail_view', threat_id=th.id) }}" style="font-size: 0.85rem;">Ficha táctica →</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  {{ empty_state("Sin amenazas detectadas", "No hay registros que coincidan con el filtro táctico actual.", url_for('threats_web.list_view')) }}
+{% endif %}
+
+{{ pagination_bar(meta, "threats_web.list_view", filters) }}
+{% endblock %}

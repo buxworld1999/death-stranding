@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import hero_banner %}
+
+{% block title %}Error {{ error_code | default(500) }}{% endblock %}
+
+{% block hero %}
+  {{ hero_banner("ANOMALÍA QUIRAL DETECTADA", error_title | default("ERROR EN LA TERMINAL"), error_message) }}
+{% endblock %}
+
+{% block content %}
+<div class="panel panel-highlight" style="text-align: center; padding: 2.2rem;">
+  <p style="font-size: 2.8rem; font-weight: 700; margin: 0; color: var(--bt-crimson);">
+    {{ error_code | default(500) }}
+  </p>
+  <p style="color: var(--text-muted); margin: 0.75rem 0 1.4rem;">
+    Verifique los parámetros enviados o regrese al centro de control de Bridges.
+  </p>
+  <a href="{{ url_for('dashboard_web.index') }}" class="btn">Regresar al Panel UCA</a>
+</div>
+{% endblock %}

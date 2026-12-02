@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import hero_banner, method_pill %}
+
+{% block title %}Explorador de los 22 Endpoints REST{% endblock %}
+
+{% block hero %}
+  {{ hero_banner(
+      "DOCUMENTACIÓN VIVA // PREFIJO /api/v1",
+      "Catálogo de los 22 Endpoints REST JSON",
+      "16 GET · 3 POST · 2 PATCH · 1 DELETE organizados en 7 Blueprints modulares en Flask."
+  ) }}
+{% endblock %}
+
+{% block content %}
+<section class="panel panel-highlight">
+  <div class="table-wrap">
+    <table class="uca-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Módulo</th>
+          <th>Método</th>
+          <th>Ruta</th>
+          <th>Descripción</th>
+          <th>Probar en vivo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ep in endpoints %}
+          <tr>
+            <td><strong>{{ ep.num }}</strong></td>
+            <td><span class="badge badge-muted">{{ ep.module }}</span></td>
+            <td>{{ method_pill(ep.method) }}</td>
+            <td><code>{{ ep.path }}</code></td>
+            <td>{{ ep.desc }}</td>
+            <td>
+              {% if ep.sample_url %}
+                <a href="{{ ep.sample_url }}" target="_blank" rel="noopener" class="btn btn-ghost" style="padding: 0.28rem 0.65rem; font-size: 0.78rem;">Abrir JSON ↗</a>
+              {% else %}
+                <span class="card-meta">vía cURL / UI</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

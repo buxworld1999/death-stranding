@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import hero_banner, empty_state, pagination_bar %}
+
+{% block title %}Personajes{% endblock %}
+
+{% block hero %}
+  {{ hero_banner(
+      "DIRECTORIO BIOMÉTRICO BRIDGES",
+      "Personajes y Portadores DOOMS",
+      "Consulta el reparto completo, afiliación, nivel de DOOMS, condición de repatriado e instalación base."
+  ) }}
+{% endblock %}
+
+{% block content %}
+<form method="get" action="{{ url_for('characters_web.list_view') }}" class="filter-bar">
+  <div class="form-group">
+    <label for="search">Buscar</label>
+    <input id="search" type="text" name="search" value="{{ filters.search }}" placeholder="Nombre, alias o actor...">
+  </div>
+  <div class="form-group">
+    <label for="faction">Facción</label>
+    <select id="faction" name="faction">
+      <option value="">Todas</option>
+      {% for fac in factions %}
+        <option value="{{ fac }}" {% if filters.faction == fac %}selected{% endif %}>{{ fac }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="has_dooms">Síndrome DOOMS</label>
+    <select id="has_dooms" name="has_dooms">
+      <option value="">Todos</option>
+      <option value="true" {% if filters.has_dooms == "true" %}selected{% endif %}>Con DOOMS</option>
+      <option value="false" {% if filters.has_dooms == "false" %}selected{% endif %}>Sin DOOMS</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="is_repatriate">Repatriado</label>
+    <select id="is_repatriate" name="is_repatriate">
+      <option value="">Todos</option>
+      <option value="true" {% if filters.is_repatriate == "true" %}selected{% endif %}>Sí (Repatriado)</option>
+      <option value="false" {% if filters.is_repatriate == "false" %}selected{% endif %}>No</option>
+    </select>
+  </div>
+  <div style="display: flex; gap: 0.5rem;">
+    <button type="submit" class="btn">Filtrar</button>
+    <a href="{{ url_for('characters_web.list_view') }}" class="btn btn-ghost">Limpiar</a>
+  </div>
+</form>
+
+{% if characters %}
+  <div class="grid-3">
+    {% for ch in characters %}
+      {% set base_fac = facilities_map.get(ch.base_facility_id) %}
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <span class="badge badge-cyan">{{ ch.faction }}</span>
+            <div class="tag-list">
+              {% if ch.has_dooms %}
+                <span class="badge badge-gold">DOOMS Nv. {{ ch.dooms_level }}</span>
+              {% endif %}
+              {% if ch.is_repatriate %}
+                <span class="badge badge-green">Repatriado</span>
+              {% endif %}
+            </div>
+          </div>
+          <h2 class="card-title" style="margin-top: 0.65rem;">
+            <a href="{{ url_for('characters_web.detail_view', character_id=ch.id) }}">{{ ch.name }}</a>
+          </h2>
+          <p class="card-meta" style="margin: 0.2rem 0 0.55rem;">
+            <strong>{{ ch.alias }}</strong> · Actor: {{ ch.actor }}
+          </p>
+          <p style="font-size: 0.88rem; margin: 0;">{{ ch.short_bio }}</p>
+        </div>
+        <div style="border-top: 1px solid var(--border-subtle); padding-top: 0.65rem; display: flex; justify-content: space-between; align-items: center;">
+          <span class="card-meta">
+            Base: {{ base_fac.name if base_fac else "Sin base fija" }}
+          </span>
+          <a href="{{ url_for('characters_web.detail_view', character_id=ch.id) }}" style="font-size: 0.85rem;">Ver ficha →</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  {{ empty_state("No se encontraron personajes", "Ajusta los criterios de búsqueda o facción.", url_for('characters_web.list_view')) }}
+{% endif %}
+
+{{ pagination_bar(meta, "characters_web.list_view", filters) }}
+{% endblock %}

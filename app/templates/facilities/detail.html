@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import hero_banner, chiral_badge, star_meter, order_status_badge %}
+
+{% block title %}{{ facility.name }}{% endblock %}
+
+{% block hero %}
+  {{ hero_banner(
+      (facility.type | facility_type_es) ~ " // " ~ (facility.region | region_es),
+      facility.name,
+      facility.description,
+      url_for('facilities_web.list_view'),
+      "← Volver a Instalaciones"
+  ) }}
+{% endblock %}
+
+{% block content %}
+<div class="grid-2">
+  <section class="panel panel-highlight">
+    <h2 class="section-title">
+      <span>Estado de Enlace Quiral</span>
+      {{ chiral_badge(facility.chiral_network_connected) }}
+    </h2>
+    <div style="margin-bottom: 0.9rem;">
+      {{ star_meter(facility.connection_level) }}
+    </div>
+    <p class="card-meta">
+      <strong>Responsable del nodo:</strong>
+      {% if contact_character %}
+        <a href="{{ url_for('characters_web.detail_view', character_id=contact_character.id) }}">{{ facility.contact_name }}</a>
+      {% else %}
+        {{ facility.contact_name }}
+      {% endif %}
+      <br>
+      <strong>Ancho de banda quiral aportado:</strong> {{ facility.chiral_bandwidth_provided }} unidades
+    </p>
+
+    <h3 style="font-size: 0.95rem; margin-top: 1rem;">Recompensas de Conexión</h3>
+    <ul style="padding-left: 1.2rem; margin: 0.4rem 0 1.2rem;">
+      {% for reward in facility.rewards %}
+        <li>{{ reward }}</li>
+      {% endfor %}
+    </ul>
+
+    {% if unlocked_equipment %}
+      <h3 style="font-size: 0.95rem;">Planos Desbloqueables en esta Terminal</h3>
+      <div class="tag-list">
+        {% for eq in unlocked_equipment %}
+          <a href="{{ url_for('equipment_web.detail_view', equipment_id=eq.id) }}" class="badge badge-cyan">
+            {{ eq.name }} ({{ eq.unlock_connection_level }}★)
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">
+      <span>Calibrar Conexión Q-pid (Regla 5.4)</span>
+      <a href="{{ url_for('facilities_api.get_facility', facility_id=facility.id) }}" target="_blank" rel="noopener" class="badge badge-gold">JSON API</a>
+    </h2>
+    <p class="card-meta">
+      Al alcanzar <strong>1.0 o más estrellas</strong>, la terminal activa automáticamente su enlace a la Red Quiral.
+    </p>
+    <form method="post" action="{{ url_for('facilities_web.update_connection', facility_id=facility.id) }}">
+      <div class="form-group" style="margin-bottom: 0.85rem;">
+        <label for="connection_level">Nivel de estrellas (0.0 a 5.0)</label>
+        <input id="connection_level" type="number" name="connection_level" step="0.1" min="0" max="5" value="{{ facility.connection_level }}" required>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" name="chiral_network_connected" {% if facility.chiral_network_connected %}checked{% endif %}>
+        <span>Conectada manualmente a la Red Quiral</span>
+      </label>
+      <div style="margin-top: 1rem;">
+        <button type="submit" class="btn btn-gold">Sincronizar con Q-pid</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<section class="panel">
+  <h2 class="section-title">
+    <span>Pedidos vinculados con {{ facility.name }} ({{ facility_orders | length }})</span>
+  </h2>
+  <div class="table-wrap">
+    <table class="uca-table">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Título</th>
+          <th>Dirección</th>
+          <th>Peso</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ord in facility_orders %}
+          <tr>
+            <td><code>{{ ord.order_code }}</code></td>
+            <td><a href="{{ url_for('orders_web.detail_view', order_id=ord.id) }}">{{ ord.title }}</a></td>
+            <td>
+              {% if ord.origin_facility_id == facility.id %}
+                <span class="badge badge-cyan">Salida → {{ facilities_map[ord.destination_facility_id].name }}</span>
+              {% else %}
+                <span class="badge badge-gold">Llegada ← {{ facilities_map[ord.origin_facility_id].name }}</span>
+              {% endif %}
+            </td>
+            <td>{{ ord.cargo_weight_kg | kg }}</td>
+            <td>{{ order_status_badge(ord.status) }}</td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="5" class="card-meta">Sin pedidos registrados en este nodo.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

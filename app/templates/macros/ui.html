@@ -1,0 +1,128 @@
+{# Macros reutilizables de interfaz para evitar duplicación en plantillas Jinja2 #}
+
+{% macro hero_banner(eyebrow, title, subtitle="", action_url=None, action_label="") %}
+<section class="hero-banner">
+  <div class="container hero-flex">
+    <div>
+      <p class="eyebrow">{{ eyebrow }}</p>
+      <h1 class="hero-title">{{ title }}</h1>
+      {% if subtitle %}
+        <p class="hero-subtitle">{{ subtitle }}</p>
+      {% endif %}
+    </div>
+    {% if action_url and action_label %}
+      <div>
+        <a href="{{ action_url }}" class="btn btn-gold">{{ action_label }}</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endmacro %}
+
+{% macro stat_card(label, value, subtext="", tone="cyan") %}
+<article class="stat-card {{ tone }}">
+  <div class="stat-label">{{ label }}</div>
+  <div class="stat-value">{{ value }}</div>
+  {% if subtext %}
+    <div class="stat-sub">{{ subtext }}</div>
+  {% endif %}
+</article>
+{% endmacro %}
+
+{% macro order_status_badge(status) %}
+  {% if status == "delivered" %}
+    <span class="badge badge-green">{{ status | status_es }}</span>
+  {% elif status == "in_transit" %}
+    <span class="badge badge-cyan">{{ status | status_es }}</span>
+  {% elif status == "pending" %}
+    <span class="badge badge-gold">{{ status | status_es }}</span>
+  {% else %}
+    <span class="badge badge-red">{{ status | status_es }}</span>
+  {% endif %}
+{% endmacro %}
+
+{% macro rank_badge(rank) %}
+  {% if rank == "LoL" %}
+    <span class="badge badge-gold">★ Legend of Legends</span>
+  {% elif rank == "S" %}
+    <span class="badge badge-gold">Rango S</span>
+  {% elif rank in ["A", "B", "C"] %}
+    <span class="badge badge-cyan">Rango {{ rank }}</span>
+  {% else %}
+    <span class="badge badge-muted">Sin calificar</span>
+  {% endif %}
+{% endmacro %}
+
+{% macro danger_badge(level) %}
+  {% if level == "extreme" %}
+    <span class="badge badge-red">Peligro: {{ level | danger_es }}</span>
+  {% elif level == "high" %}
+    <span class="badge badge-gold">Peligro: {{ level | danger_es }}</span>
+  {% elif level == "medium" %}
+    <span class="badge badge-cyan">Peligro: {{ level | danger_es }}</span>
+  {% else %}
+    <span class="badge badge-green">Peligro: {{ level | danger_es }}</span>
+  {% endif %}
+{% endmacro %}
+
+{% macro chiral_badge(connected) %}
+  {% if connected %}
+    <span class="badge badge-green">En Red Quiral</span>
+  {% else %}
+    <span class="badge badge-red">Aislada</span>
+  {% endif %}
+{% endmacro %}
+
+{% macro star_meter(level) %}
+<span class="star-meter" title="{{ level }} de 5.0 estrellas">
+  {% for idx in range(1, 6) %}
+    {% if level >= idx %}★{% else %}<span class="star-empty">★</span>{% endif %}
+  {% endfor %}
+  <small style="color: var(--text-muted); margin-left: 0.25rem;">({{ level }})</small>
+</span>
+{% endmacro %}
+
+{% macro method_pill(method) %}
+  {% if method == "GET" %}
+    <span class="badge badge-cyan">GET</span>
+  {% elif method == "POST" %}
+    <span class="badge badge-green">POST</span>
+  {% elif method == "PATCH" %}
+    <span class="badge badge-gold">PATCH</span>
+  {% else %}
+    <span class="badge badge-red">{{ method }}</span>
+  {% endif %}
+{% endmacro %}
+
+{% macro empty_state(title, message, reset_url=None) %}
+<div class="panel" style="text-align: center; padding: 2rem;">
+  <h3 style="margin-top: 0;">{{ title }}</h3>
+  <p style="color: var(--text-muted);">{{ message }}</p>
+  {% if reset_url %}
+    <a href="{{ reset_url }}" class="btn btn-ghost">Limpiar filtros</a>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro pagination_bar(meta, endpoint, filters={}) %}
+{% if meta and meta.total_pages > 1 %}
+<div class="pagination-bar">
+  <span class="card-meta">
+    Página <strong>{{ meta.page }}</strong> de <strong>{{ meta.total_pages }}</strong>
+    ({{ meta.total_items }} registros)
+  </span>
+  <div class="page-buttons">
+    {% if meta.page > 1 %}
+      <a class="btn btn-ghost" href="{{ url_for(endpoint, page=meta.page - 1, limit=meta.limit, **filters) }}">← Anterior</a>
+    {% endif %}
+    {% for p in range(1, meta.total_pages + 1) %}
+      <a class="btn {% if p == meta.page %}btn-gold{% else %}btn-ghost{% endif %}"
+         href="{{ url_for(endpoint, page=p, limit=meta.limit, **filters) }}">{{ p }}</a>
+    {% endfor %}
+    {% if meta.page < meta.total_pages %}
+      <a class="btn btn-ghost" href="{{ url_for(endpoint, page=meta.page + 1, limit=meta.limit, **filters) }}">Siguiente →</a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+{% endmacro %}

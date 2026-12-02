@@ -1,0 +1,33 @@
+{% set ep = request.endpoint or '' %}
+<header class="uca-navbar">
+  <div class="container navbar-inner">
+    <a href="{{ url_for('dashboard_web.index') }}" class="brand">
+      <span class="brand-tag">BRIDGES // UNITED CITIES OF AMERICA</span>
+      <span class="brand-title">UCA Chiral Network Terminal</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="{{ url_for('dashboard_web.index') }}"
+         class="nav-link {% if ep == 'dashboard_web.index' %}active{% endif %}">Panel UCA</a>
+      <a href="{{ url_for('dashboard_web.episodes') }}"
+         class="nav-link {% if 'episode' in ep %}active{% endif %}">Episodios</a>
+      <a href="{{ url_for('characters_web.list_view') }}"
+         class="nav-link {% if ep.startswith('characters_web.') %}active{% endif %}">Personajes</a>
+      <a href="{{ url_for('facilities_web.list_view') }}"
+         class="nav-link {% if ep.startswith('facilities_web.') %}active{% endif %}">Instalaciones</a>
+      <a href="{{ url_for('orders_web.list_view') }}"
+         class="nav-link {% if ep.startswith('orders_web.') %}active{% endif %}">Pedidos</a>
+      <a href="{{ url_for('equipment_web.list_view') }}"
+         class="nav-link {% if ep.startswith('equipment_web.') %}active{% endif %}">Equipamiento</a>
+      <a href="{{ url_for('threats_web.list_view') }}"
+         class="nav-link {% if ep.startswith('threats_web.') %}active{% endif %}">Amenazas</a>
+      <a href="{{ url_for('dashboard_web.api_explorer') }}"
+         class="nav-link {% if ep == 'dashboard_web.api_explorer' %}active{% endif %}">API REST (22)</a>
+    </nav>
+
+    <div class="nav-network-pill" title="Cobertura global en vivo de la Red Quiral">
+      Red Quiral: {{ global_uca_stats.chiral_network.coverage_percent }}%
+      ({{ global_uca_stats.chiral_network.connected_facilities }}/{{ global_uca_stats.chiral_network.total_facilities }})
+    </div>
+  </div>
+</header>

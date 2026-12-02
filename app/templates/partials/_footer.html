@@ -1,0 +1,12 @@
+<footer class="uca-footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>Death Stranding &amp; Director's Cut</strong> — API REST v1 + Renderizado SSR con Flask &amp; Jinja2
+    </div>
+    <div>
+      Likes Totales: <strong>{{ global_uca_stats.orders_summary.total_likes }}</strong> |
+      Carga Entregada: <strong>{{ global_uca_stats.orders_summary.total_cargo_weight_kg_delivered | kg }}</strong> |
+      <a href="{{ url_for('stats_api.get_uca_stats') }}" target="_blank" rel="noopener">JSON /api/v1/stats/uca</a>
+    </div>
+  </div>
+</footer>

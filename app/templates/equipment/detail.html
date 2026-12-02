@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import hero_banner, danger_badge %}
+
+{% block title %}{{ item.name }}{% endblock %}
+
+{% block hero %}
+  {{ hero_banner(
+      (item.category | category_es) ~ " // NIVEL " ~ item.level,
+      item.name,
+      item.description,
+      url_for('equipment_web.list_view'),
+      "← Volver a Equipamiento"
+  ) }}
+{% endblock %}
+
+{% block content %}
+<div class="grid-2">
+  <section class="panel panel-highlight">
+    <h2 class="section-title">
+      <span>Especificaciones de Fabricación</span>
+      <a href="{{ url_for('equipment_api.get_equipment', equipment_id=item.id) }}" target="_blank" rel="noopener" class="badge badge-gold">JSON API</a>
+    </h2>
+    <div class="tag-list" style="margin-bottom: 1rem;">
+      <span class="badge badge-cyan">{{ item.category | category_es }}</span>
+      <span class="badge badge-muted">Nivel {{ item.level }}</span>
+      {% if item.is_directors_cut %}
+        <span class="badge badge-gold">Exclusivo Director's Cut</span>
+      {% else %}
+        <span class="badge badge-green">Edición Estándar</span>
+      {% endif %}
+    </div>
+
+    <p>
+      <strong>Peso del ítem:</strong> {{ item.weight_kg | kg }}<br>
+      <strong>Capacidad de carga aportada:</strong> {{ item.cargo_capacity_kg | kg }}<br>
+      <strong>Energía / Munición:</strong> {{ item.battery_or_ammo }}<br>
+      <strong>Instalación de desbloqueo:</strong>
+      <a href="{{ url_for('facilities_web.detail_view', facility_id=unlock_facility.id) }}">{{ unlock_facility.name }}</a>
+      ({{ item.unlock_connection_level }}★ requeridas)
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">Amenazas Contrarrestadas ({{ effective_against | length }})</h2>
+    {% for th in effective_against %}
+      <div style="padding: 0.7rem 0; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+        <a href="{{ url_for('threats_web.detail_view', threat_id=th.id) }}"><strong>{{ th.name }}</strong></a>
+        {{ danger_badge(th.danger_level) }}
+      </div>
+    {% else %}
+      <p class="card-meta">Orientado principalmente a soporte logístico y movilidad en terreno.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

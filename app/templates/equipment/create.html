@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import hero_banner %}
+
+{% block title %}Registrar Plano de Equipamiento{% endblock %}
+
+{% block hero %}
+  {{ hero_banner(
+      "IMPRESORA QUIRAL BRIDGES",
+      "Registrar Nuevo Equipamiento o Vehículo",
+      "Para vehículos la capacidad de carga es obligatoria (> 0 kg); para equipo personal el peso es obligatorio (> 0 kg).",
+      url_for('equipment_web.list_view'),
+      "← Volver a Equipamiento"
+  ) }}
+{% endblock %}
+
+{% block content %}
+<section class="panel panel-highlight">
+  <form method="post" action="{{ url_for('equipment_web.create_view') }}">
+    <div class="grid-3">
+      <div class="form-group">
+        <label for="name">Nombre del equipo / vehículo *</label>
+        <input id="name" type="text" name="name" required value="{{ form_data.get('name', '') }}" placeholder="Ej. Catapulta de carga">
+      </div>
+      <div class="form-group">
+        <label for="category">Categoría *</label>
+        <select id="category" name="category">
+          {% for key, label in equipment_category_labels.items() %}
+            <option value="{{ key }}" {% if form_data.get('category', 'tool') == key %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="level">Nivel tecnológico (1-3) *</label>
+        <select id="level" name="level">
+          <option value="1">Nivel 1</option>
+          <option value="2">Nivel 2</option>
+          <option value="3">Nivel 3</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-top: 0.85rem;">
+      <div class="form-group">
+        <label for="weight_kg">Peso del equipo (kg, vacío en vehículos)</label>
+        <input id="weight_kg" type="number" step="0.5" min="0.5" name="weight_kg" value="{{ form_data.get('weight_kg', '4.0') }}">
+      </div>
+      <div class="form-group">
+        <label for="cargo_capacity_kg">Capacidad de carga (kg, req. en vehículos)</label>
+        <input id="cargo_capacity_kg" type="number" step="1" min="1" name="cargo_capacity_kg" value="{{ form_data.get('cargo_capacity_kg', '') }}">
+      </div>
+      <div class="form-group">
+        <label for="unlock_facility_id">Instalación de desbloqueo *</label>
+        <select id="unlock_facility_id" name="unlock_facility_id">
+          {% for fac in facilities %}
+            <option value="{{ fac.id }}">{{ fac.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="unlock_connection_level">Estrellas requeridas (1.0 - 5.0) *</label>
+        <input id="unlock_connection_level" type="number" step="0.5" min="1" max="5" name="unlock_connection_level" value="{{ form_data.get('unlock_connection_level', '2.0') }}" required>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-top: 0.85rem;">
+      <label for="battery_or_ammo">Batería, autonomía o munición *</label>
+      <input id="battery_or_ammo" type="text" name="battery_or_ammo" required value="{{ form_data.get('battery_or_ammo', '') }}" placeholder="Ej. 1 unidad PCC Nv. 2 por despliegue">
+    </div>
+
+    <div class="form-group" style="margin-top: 0.85rem;">
+      <label for="description">Descripción táctica *</label>
+      <textarea id="description" name="description" rows="3" required placeholder="Describe cómo asiste al portador en ruta...">{{ form_data.get('description', '') }}</textarea>
+    </div>
+
+    <label class="checkbox-row" style="margin: 0.9rem 0 1.2rem;">
+      <input type="checkbox" name="is_directors_cut" {% if form_data.get('is_directors_cut') %}checked{% endif %}>
+      <span>Contenido exclusivo de Death Stranding Director's Cut</span>
+    </label>
+
+    <button type="submit" class="btn btn-gold">Guardar Plano en Red Quiral</button>
+  </form>
+</section>
+{% endblock %}

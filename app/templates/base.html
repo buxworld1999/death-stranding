@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}UCA Chiral Network{% endblock %} | Death Stranding Flask API</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/chiral.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  {% include "partials/_navbar.html" %}
+  {% include "partials/_flash.html" %}
+
+  {% block hero %}{% endblock %}
+
+  <main class="main-content">
+    <div class="container">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  {% include "partials/_footer.html" %}
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

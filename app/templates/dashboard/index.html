@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import hero_banner, stat_card, order_status_badge, rank_badge %}
+
+{% block title %}Panel Central UCA{% endblock %}
+
+{% block hero %}
+  {{ hero_banner(
+      game.developer ~ " // MOTOR " ~ game.engine,
+      game.directors_cut_title,
+      game.synopsis,
+      url_for('orders_web.create_view'),
+      "+ Registrar Nuevo Pedido"
+  ) }}
+{% endblock %}
+
+{% block content %}
+<div class="grid-4">
+  {{ stat_card(
+      "Cobertura Red Quiral",
+      stats.chiral_network.coverage_percent ~ "%",
+      stats.chiral_network.connected_facilities ~ " de " ~ stats.chiral_network.total_facilities ~ " instalaciones conectadas",
+      "cyan"
+  ) }}
+  {{ stat_card(
+      "Pedidos Entregados",
+      stats.orders_summary.delivered ~ " / " ~ stats.orders_summary.total,
+      "Carga entregada: " ~ (stats.orders_summary.total_cargo_weight_kg_delivered | kg),
+      "green"
+  ) }}
+  {{ stat_card(
+      "Social Strand Likes",
+      stats.orders_summary.total_likes,
+      stats.orders_summary.s_or_lol_rank_count ~ " entregas con rango S o LoL",
+      "gold"
+  ) }}
+  {{ stat_card(
+      "Catálogo Registrado",
+      stats.catalog_counts.characters + stats.catalog_counts.equipment_and_vehicles + stats.catalog_counts.threats,
+      stats.catalog_counts.characters ~ " personajes · " ~ stats.catalog_counts.equipment_and_vehicles ~ " equipos · " ~ stats.catalog_counts.threats ~ " amenazas",
+      "cyan"
+  ) }}
+</div>
+
+<div class="grid-2">
+  <section class="panel panel-highlight">
+    <h2 class="section-title">
+      <span>Ficha Técnica Oficial</span>
+      <span class="badge badge-gold">Director: {{ game.director }}</span>
+    </h2>
+    <p class="card-meta">
+      <strong>Género:</strong> {{ game.genre }} ·
+      <strong>Lanzamiento original:</strong> {{ game.original_release_date }} ·
+      <strong>Director's Cut:</strong> {{ game.directors_cut_release_date }}
+    </p>
+    <div style="margin: 0.9rem 0;">
+      <strong style="font-size: 0.82rem; color: var(--text-muted);">PLATAFORMAS DISPONIBLES:</strong>
+      <div class="tag-list" style="margin-top: 0.45rem;">
+        {% for platform in game.platforms %}
+          <span class="badge badge-muted">{{ platform }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 0;">
+      <div>
+        <strong style="font-size: 0.82rem; color: var(--chiral-cyan);">MECÁNICAS PRINCIPALES</strong>
+        <ul style="padding-left: 1.1rem; margin: 0.4rem 0 0; font-size: 0.88rem;">
+          {% for feat in game.key_features %}
+            <li>{{ feat }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <strong style="font-size: 0.82rem; color: var(--chiral-gold);">NOVEDADES DIRECTOR'S CUT</strong>
+        <ul style="padding-left: 1.1rem; margin: 0.4rem 0 0; font-size: 0.88rem;">
+          {% for add in game.directors_cut_additions %}
+            <li>{{ add }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">
+      <span>Expansión Regional de la Red Quiral</span>
+      <a href="{{ url_for('facilities_web.list_view') }}" class="btn btn-ghost">Ver Instalaciones →</a>
+    </h2>
+    {% for reg_key, reg_data in stats.chiral_network.by_region.items() %}
+      <div style="margin-bottom: 1.1rem;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+          <strong>{{ reg_key | region_es }}</strong>
+          <span>{{ reg_data.connected }}/{{ reg_data.total }} ({{ reg_data.coverage_percent }}%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width: {{ reg_data.coverage_percent }}%;"></div>
+        </div>
+      </div>
+    {% endfor %}
+
+    <hr style="border: 0; border-top: 1px solid var(--border-subtle); margin: 1.2rem 0;">
+    <h3 class="section-title" style="font-size: 1rem;">
+      <span>Episodios Destacados</span>
+      <a href="{{ url_for('dashboard_web.episodes') }}" style="font-size: 0.84rem;">Todos los episodios</a>
+    </h3>
+    {% for ep in episodes %}
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.42rem 0; border-bottom: 1px solid var(--border-subtle);">
+        <a href="{{ url_for('dashboard_web.episode_detail', episode_id=ep.id) }}">
+          <strong>Ep. {{ ep.number }}:</strong> {{ ep.title }}
+        </a>
+        <div class="tag-list">
+          <span class="badge badge-muted">{{ ep.region_focus | region_es }}</span>
+          {% if ep.has_boss %}
+            <span class="badge badge-red">Jefe BT</span>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </section>
+</div>
+
+<section class="panel">
+  <h2 class="section-title">
+    <span>Últimos Pedidos en Terminal Bridges</span>
+    <a href="{{ url_for('orders_web.list_view') }}" class="btn btn-ghost">Abrir Terminal Completa →</a>
+  </h2>
+  <div class="table-wrap">
+    <table class="uca-table">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Pedido</th>
+          <th>Ruta</th>
+          <th>Peso</th>
+          <th>Estado</th>
+          <th>Calificación</th>
+          <th>Likes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ord in recent_orders %}
+          {% set orig = facilities_map.get(ord.origin_facility_id) %}
+          {% set dest = facilities_map.get(ord.destination_facility_id) %}
+          <tr>
+            <td><code>{{ ord.order_code }}</code></td>
+            <td><a href="{{ url_for('orders_web.detail_view', order_id=ord.id) }}"><strong>{{ ord.title }}</strong></a></td>
+            <td class="card-meta">{{ orig.name if orig else ord.origin_facility_id }} → {{ dest.name if dest else ord.destination_facility_id }}</td>
+            <td>{{ ord.cargo_weight_kg | kg }}</td>
+            <td>{{ order_status_badge(ord.status) }}</td>
+            <td>{{ rank_badge(ord.rank) }}</td>
+            <td><strong>{{ ord.likes }}</strong></td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="7" class="card-meta">No hay pedidos registrados.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,624 @@
+{
+  "game": {
+    "id": "ds-2019-dc",
+    "title": "Death Stranding",
+    "directors_cut_title": "Death Stranding Director's Cut",
+    "developer": "Kojima Productions",
+    "director": "Hideo Kojima",
+    "engine": "Decima",
+    "original_release_date": "2019-11-08",
+    "directors_cut_release_date": "2021-09-24",
+    "platforms": [
+      "PlayStation 4",
+      "PlayStation 5",
+      "PC (Windows)",
+      "macOS",
+      "iOS",
+      "Xbox Series X|S"
+    ],
+    "genre": "Acción / Mundo abierto / Strand Game",
+    "synopsis": "En unos Estados Unidos fragmentados tras el fenómeno del Death Stranding, Sam Porter Bridges debe cruzar el continente de este a oeste transportando suministros vitales y reconectando ciudades aisladas a la Red Quiral para reconstruir las Ciudades Unidas de América (UCA).",
+    "key_features": [
+      "Sistema físico de equilibrio, peso de carga y terreno realista",
+      "Red Quiral y multijugador asíncrono (Social Strand System)",
+      "Lluvia temporal (Declive) y enfrentamientos con Entes Varados (BTs)",
+      "Conexión de Ciudades Knot, Centros de Distribución y Preppers"
+    ],
+    "directors_cut_additions": [
+      "Pistola Máser y nuevas misiones en la Fábrica en Ruinas",
+      "Esqueleto de apoyo, catapulta de carga y robot amigo",
+      "Circuito de carreras con el vehículo Roadster",
+      "Campo de tiro y repetición de batallas contra jefes"
+    ]
+  },
+  "episodes": [
+    {
+      "id": "ep-00",
+      "number": 0,
+      "title": "Prólogo: Porter",
+      "summary": "Sam realiza una entrega en la Región Este cuando queda atrapado por el Declive y conoce a Fragile en una cueva mientras escapa de los Entes Varados.",
+      "featured_character_ids": [
+        "char-sam",
+        "char-fragile"
+      ],
+      "has_boss": false,
+      "region_focus": "eastern"
+    },
+    {
+      "id": "ep-01",
+      "number": 1,
+      "title": "Bridget",
+      "summary": "Tras la muerte de la presidenta Bridget Strand, Sam recibe la misión de cruzar América conectado a su BB para rescatar a Amelie y unir las ciudades en la UCA.",
+      "featured_character_ids": [
+        "char-sam",
+        "char-die-hardman",
+        "char-deadman",
+        "char-amelie"
+      ],
+      "has_boss": false,
+      "region_focus": "eastern"
+    },
+    {
+      "id": "ep-02",
+      "number": 2,
+      "title": "Amelie",
+      "summary": "Sam inicia la expansión de la Red Quiral en la Región Este y cruza hacia Port Knot City tras enfrentarse a un Ente Varado gigante invocado por Higgs.",
+      "featured_character_ids": [
+        "char-sam",
+        "char-deadman",
+        "char-die-hardman",
+        "char-higgs"
+      ],
+      "has_boss": true,
+      "region_focus": "eastern"
+    },
+    {
+      "id": "ep-03",
+      "number": 3,
+      "title": "Fragile",
+      "summary": "Sam navega hasta Lake Knot City en la Región Central, expande la red hacia las ciudades y refugios centrales y descubre el pasado de Fragile y Higgs.",
+      "featured_character_ids": [
+        "char-sam",
+        "char-fragile",
+        "char-higgs"
+      ],
+      "has_boss": false,
+      "region_focus": "central"
+    },
+    {
+      "id": "ep-09",
+      "number": 9,
+      "title": "Higgs",
+      "summary": "Sam alcanza Edge Knot City en la costa oeste, combate contra la Ballena Quiral invocada por Higgs y confronta al líder de los Homo Demens en la Playa.",
+      "featured_character_ids": [
+        "char-sam",
+        "char-fragile",
+        "char-higgs",
+        "char-amelie"
+      ],
+      "has_boss": true,
+      "region_focus": "western"
+    },
+    {
+      "id": "ep-14",
+      "number": 14,
+      "title": "Lou",
+      "summary": "Con la Red Quiral completada y la Sexta Extinción postergada, Sam realiza una última entrega personal junto a su BB, Lou.",
+      "featured_character_ids": [
+        "char-sam",
+        "char-die-hardman",
+        "char-deadman"
+      ],
+      "has_boss": false,
+      "region_focus": "multiple"
+    }
+  ],
+  "characters": [
+    {
+      "id": "char-sam",
+      "name": "Sam Porter Bridges",
+      "alias": "El Hombre que Entrega",
+      "actor": "Norman Reedus",
+      "faction": "Bridges",
+      "short_bio": "Portador legendario y repatriado encargado de conectar las ciudades supervivientes de América a la Red Quiral.",
+      "has_dooms": true,
+      "dooms_level": 2,
+      "dooms_abilities": [
+        "Sentir la presencia de Entes Varados (BTs)",
+        "Uso sincronizado de Bridge Baby (BB)"
+      ],
+      "is_repatriate": true,
+      "has_chiral_allergy": true,
+      "base_facility_id": "fac-capital-knot",
+      "avatar_url": "https://cdn.uca-network.example/avatars/sam-porter-bridges.png",
+      "iconic_quote": "Mi nombre es Sam.",
+      "first_episode_id": "ep-00"
+    },
+    {
+      "id": "char-fragile",
+      "name": "Fragile",
+      "alias": "Fundadora de Fragile Express",
+      "actor": "Léa Seydoux",
+      "faction": "Fragile Express",
+      "short_bio": "Líder de la compañía independiente Fragile Express que colabora con Bridges para detener a Higgs y los Homo Demens.",
+      "has_dooms": true,
+      "dooms_level": 7,
+      "dooms_abilities": [
+        "Teletransporte a través de la Playa (Salto Frágil)",
+        "Visión nítida de Entes Varados (BTs)"
+      ],
+      "is_repatriate": false,
+      "has_chiral_allergy": true,
+      "base_facility_id": "fac-lake-knot",
+      "avatar_url": "https://cdn.uca-network.example/avatars/fragile.png",
+      "iconic_quote": "Soy Fragile, pero no tan frágil.",
+      "first_episode_id": "ep-00"
+    },
+    {
+      "id": "char-deadman",
+      "name": "Deadman",
+      "alias": "Especialista médico de Bridges",
+      "actor": "Guillermo del Toro / Jesse Corti",
+      "faction": "Bridges",
+      "short_bio": "Investigador y médico de Bridges experto en el mantenimiento de Bridge Babies y en la biología asociada al Death Stranding.",
+      "has_dooms": false,
+      "dooms_level": null,
+      "dooms_abilities": [],
+      "is_repatriate": false,
+      "has_chiral_allergy": false,
+      "base_facility_id": "fac-capital-knot",
+      "avatar_url": "https://cdn.uca-network.example/avatars/deadman.png",
+      "iconic_quote": "Un BB es un equipo, Sam. No te encariñes.",
+      "first_episode_id": "ep-01"
+    },
+    {
+      "id": "char-die-hardman",
+      "name": "Die-Hardman",
+      "alias": "Director de Bridges y Presidente de la UCA",
+      "actor": "Tommie Earl Jenkins",
+      "faction": "UCA",
+      "short_bio": "Comandante operativo de Bridges que coordina las misiones de Sam desde Capital Knot City.",
+      "has_dooms": false,
+      "dooms_level": null,
+      "dooms_abilities": [],
+      "is_repatriate": false,
+      "has_chiral_allergy": false,
+      "base_facility_id": "fac-capital-knot",
+      "avatar_url": "https://cdn.uca-network.example/avatars/die-hardman.png",
+      "iconic_quote": "Sam, conecta América a la Red Quiral.",
+      "first_episode_id": "ep-01"
+    },
+    {
+      "id": "char-higgs",
+      "name": "Higgs Monaghan",
+      "alias": "La Partícula de Dios",
+      "actor": "Troy Baker",
+      "faction": "Homo Demens",
+      "short_bio": "Antiguo portador y líder militante del grupo separatista Homo Demens con un poder DOOMS amplificado por Amelie.",
+      "has_dooms": true,
+      "dooms_level": 9,
+      "dooms_abilities": [
+        "Invocación y control de Entes Varados gigantes",
+        "Teletransporte mediante Playa",
+        "Manipulación del Declive"
+      ],
+      "is_repatriate": false,
+      "has_chiral_allergy": true,
+      "base_facility_id": "fac-edge-knot",
+      "avatar_url": "https://cdn.uca-network.example/avatars/higgs.png",
+      "iconic_quote": "Soy la partícula de Dios que impregna toda la existencia.",
+      "first_episode_id": "ep-02"
+    },
+    {
+      "id": "char-amelie",
+      "name": "Amelie",
+      "alias": "Entidad de Extinción / Presidenta electa de la UCA",
+      "actor": "Lindsay Wagner / Emily O'Brien",
+      "faction": "UCA",
+      "short_bio": "Hija de Bridget Strand retenida simbólicamente en Edge Knot City cuyo vínculo con la Playa define el destino de la humanidad.",
+      "has_dooms": true,
+      "dooms_level": 10,
+      "dooms_abilities": [
+        "Conexión directa con la Playa superior",
+        "Proyección de visiones apocalípticas"
+      ],
+      "is_repatriate": false,
+      "has_chiral_allergy": false,
+      "base_facility_id": "fac-edge-knot",
+      "avatar_url": "https://cdn.uca-network.example/avatars/amelie.png",
+      "iconic_quote": "No se trata de salvar el mundo, sino de conectar a las personas.",
+      "first_episode_id": "ep-01"
+    }
+  ],
+  "facilities": [
+    {
+      "id": "fac-capital-knot",
+      "name": "Capital Knot City",
+      "type": "knot_city",
+      "region": "eastern",
+      "description": "Sede principal de Bridges y capital provisional de la UCA en la costa este.",
+      "chiral_network_connected": true,
+      "connection_level": 5.0,
+      "contact_name": "Die-Hardman",
+      "contact_character_id": "char-die-hardman",
+      "chiral_bandwidth_provided": 12000,
+      "rewards": [
+        "Acceso a terminal Bridges",
+        "Esqueleto de apoyo (Director's Cut)"
+      ]
+    },
+    {
+      "id": "fac-distro-west-capital",
+      "name": "Centro de Distribución al Oeste de Capital Knot",
+      "type": "distro_center",
+      "region": "eastern",
+      "description": "Estación logística estratégica entre Capital Knot City y la ruta hacia el oeste de la Región Este.",
+      "chiral_network_connected": true,
+      "connection_level": 4.2,
+      "contact_name": "Benjamin Hancock",
+      "contact_character_id": null,
+      "chiral_bandwidth_provided": 8500,
+      "rewards": [
+        "Pistola Máser (Director's Cut)",
+        "Trike inverso (desbloqueo de recarga)"
+      ]
+    },
+    {
+      "id": "fac-port-knot",
+      "name": "Port Knot City",
+      "type": "knot_city",
+      "region": "eastern",
+      "description": "Ciudad portuaria rodeada de zonas de Entes Varados que enlaza por barco la Región Este con la Región Central.",
+      "chiral_network_connected": true,
+      "connection_level": 3.8,
+      "contact_name": "Viktor Frank",
+      "contact_character_id": null,
+      "chiral_bandwidth_provided": 10000,
+      "rewards": [
+        "Granada hemática",
+        "Bota Bridges Nv. 2"
+      ]
+    },
+    {
+      "id": "fac-lake-knot",
+      "name": "Lake Knot City",
+      "type": "knot_city",
+      "region": "central",
+      "description": "Puerta de entrada portuaria a la Región Central y punto inicial de la autopista transcontinental.",
+      "chiral_network_connected": true,
+      "connection_level": 4.5,
+      "contact_name": "William Lake",
+      "contact_character_id": null,
+      "chiral_bandwidth_provided": 15000,
+      "rewards": [
+        "Trike inverso",
+        "Trike inverso de largo alcance",
+        "Carretera central inicial"
+      ]
+    },
+    {
+      "id": "fac-craftsman",
+      "name": "El Artesano",
+      "type": "prepper",
+      "region": "central",
+      "description": "Refugio subterráneo cercano a las ruinas infestadas de Entes Varados al oeste de Lake Knot City.",
+      "chiral_network_connected": false,
+      "connection_level": 0.5,
+      "contact_name": "El Artesano",
+      "contact_character_id": null,
+      "chiral_bandwidth_provided": 4500,
+      "rewards": [
+        "Boleadora Nv. 1",
+        "Boleadora Nv. 2"
+      ]
+    },
+    {
+      "id": "fac-edge-knot",
+      "name": "Edge Knot City",
+      "type": "knot_city",
+      "region": "western",
+      "description": "Último bastión occidental en la costa del Pacífico, bajo asedio de Higgs y los Homo Demens.",
+      "chiral_network_connected": false,
+      "connection_level": 0.0,
+      "contact_name": "Amelie",
+      "contact_character_id": "char-amelie",
+      "chiral_bandwidth_provided": 14000,
+      "rewards": [
+        "Conexión transcontinental completa de la UCA"
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-001",
+      "order_code": "ORD-001",
+      "title": "Suministros médicos urgentes para Port Knot City",
+      "description": "Transporte de vacunas, sangre sintética y estabilizadores de BB hacia el puerto de la Región Este.",
+      "type": "story",
+      "cargo_weight_kg": 45.0,
+      "cargo_units": 3,
+      "fragility": "high",
+      "origin_facility_id": "fac-capital-knot",
+      "destination_facility_id": "fac-port-knot",
+      "region": "eastern",
+      "requester_character_id": "char-deadman",
+      "porter_character_id": "char-sam",
+      "route_hazards": {
+        "timefall_risk": "high",
+        "bt_zone": true,
+        "mule_or_terrorist_zone": false
+      },
+      "status": "delivered",
+      "damage_percent": 0,
+      "likes": 420,
+      "rank": "LoL",
+      "created_at": "2026-11-20T08:00:00Z",
+      "delivered_at": "2026-11-20T09:35:00Z"
+    },
+    {
+      "id": "ord-002",
+      "order_code": "ORD-002",
+      "title": "Materiales de construcción para El Artesano",
+      "description": "Contenedores de cerámica y metales destinados a reforzar el búnker del Artesano.",
+      "type": "standard",
+      "cargo_weight_kg": 120.5,
+      "cargo_units": 6,
+      "fragility": "medium",
+      "origin_facility_id": "fac-lake-knot",
+      "destination_facility_id": "fac-craftsman",
+      "region": "central",
+      "requester_character_id": null,
+      "porter_character_id": "char-sam",
+      "route_hazards": {
+        "timefall_risk": "medium",
+        "bt_zone": false,
+        "mule_or_terrorist_zone": true
+      },
+      "status": "in_transit",
+      "damage_percent": 4,
+      "likes": 0,
+      "rank": null,
+      "created_at": "2026-11-22T14:15:00Z",
+      "delivered_at": null
+    },
+    {
+      "id": "ord-003",
+      "order_code": "ORD-003",
+      "title": "Células de combustible quiral para el muelle",
+      "description": "Carga altamente sensible al impacto para mantener operativos los generadores de Port Knot City.",
+      "type": "urgent",
+      "cargo_weight_kg": 32.0,
+      "cargo_units": 2,
+      "fragility": "extreme",
+      "origin_facility_id": "fac-distro-west-capital",
+      "destination_facility_id": "fac-port-knot",
+      "region": "eastern",
+      "requester_character_id": "char-fragile",
+      "porter_character_id": null,
+      "route_hazards": {
+        "timefall_risk": "high",
+        "bt_zone": true,
+        "mule_or_terrorist_zone": true
+      },
+      "status": "pending",
+      "damage_percent": 0,
+      "likes": 0,
+      "rank": null,
+      "created_at": "2026-11-22T18:00:00Z",
+      "delivered_at": null
+    },
+    {
+      "id": "ord-004",
+      "order_code": "ORD-004",
+      "title": "Recuperación de chips de memoria del campamento MULE",
+      "description": "Cajas de componentes robadas por MULEs entre las ruinas centrales y devueltas a Lake Knot City.",
+      "type": "recovery",
+      "cargo_weight_kg": 68.0,
+      "cargo_units": 4,
+      "fragility": "low",
+      "origin_facility_id": "fac-craftsman",
+      "destination_facility_id": "fac-lake-knot",
+      "region": "central",
+      "requester_character_id": "char-die-hardman",
+      "porter_character_id": "char-sam",
+      "route_hazards": {
+        "timefall_risk": "low",
+        "bt_zone": false,
+        "mule_or_terrorist_zone": true
+      },
+      "status": "delivered",
+      "damage_percent": 3,
+      "likes": 185,
+      "rank": "S",
+      "created_at": "2026-11-21T10:00:00Z",
+      "delivered_at": "2026-11-21T11:20:00Z"
+    }
+  ],
+  "equipment": [
+    {
+      "id": "eq-power-skeleton",
+      "name": "Esqueleto de potencia",
+      "category": "exoskeleton",
+      "level": 1,
+      "weight_kg": 6.0,
+      "cargo_capacity_kg": 230.0,
+      "battery_or_ammo": "Batería de mochila (consumo proporcional a la carga)",
+      "unlock_facility_id": "fac-lake-knot",
+      "unlock_connection_level": 2.0,
+      "is_directors_cut": false,
+      "description": "Exoesqueleto motorizado para piernas que incrementa drásticamente la capacidad máxima de peso del portador."
+    },
+    {
+      "id": "eq-hematic-grenade",
+      "name": "Granada hemática",
+      "category": "hematic_weapon",
+      "level": 1,
+      "weight_kg": 1.0,
+      "cargo_capacity_kg": null,
+      "battery_or_ammo": "5 cargas por estuche (usa 50 ml de sangre por granada)",
+      "unlock_facility_id": "fac-port-knot",
+      "unlock_connection_level": 1.0,
+      "is_directors_cut": false,
+      "description": "Granada cargada con sangre de Sam que dispersa nubes hemáticas capaces de disolver o dañar gravemente a los Entes Varados."
+    },
+    {
+      "id": "eq-bola-gun",
+      "name": "Boleadora (Bola Gun)",
+      "category": "non_lethal_weapon",
+      "level": 1,
+      "weight_kg": 2.5,
+      "cargo_capacity_kg": null,
+      "battery_or_ammo": "16 disparos por cargador",
+      "unlock_facility_id": "fac-craftsman",
+      "unlock_connection_level": 1.0,
+      "is_directors_cut": false,
+      "description": "Lanzador de cuerdas que envuelve e inmoviliza instantáneamente a MULEs, terroristas y frena temporalmente a los BTs."
+    },
+    {
+      "id": "eq-maser-gun",
+      "name": "Pistola Máser",
+      "category": "non_lethal_weapon",
+      "level": 1,
+      "weight_kg": 3.0,
+      "cargo_capacity_kg": null,
+      "battery_or_ammo": "Descarga eléctrica (batería recargable)",
+      "unlock_facility_id": "fac-distro-west-capital",
+      "unlock_connection_level": 1.0,
+      "is_directors_cut": true,
+      "description": "Arma no letal de descarga eléctrica de corto alcance capaz de neutralizar MULEs y desactivar vehículos temporalmente."
+    },
+    {
+      "id": "eq-reverse-trike",
+      "name": "Trike inverso",
+      "category": "vehicle",
+      "level": 1,
+      "weight_kg": null,
+      "cargo_capacity_kg": 210.0,
+      "battery_or_ammo": "Batería eléctrica recargable mediante generador o Red Quiral",
+      "unlock_facility_id": "fac-lake-knot",
+      "unlock_connection_level": 1.0,
+      "is_directors_cut": false,
+      "description": "Motocicleta eléctrica todoterreno de Bridges ágil para sortear terrenos rocosos y cruzar pendientes."
+    },
+    {
+      "id": "eq-roadster",
+      "name": "Roadster",
+      "category": "vehicle",
+      "level": 1,
+      "weight_kg": null,
+      "cargo_capacity_kg": 180.0,
+      "battery_or_ammo": "Batería de alta velocidad sobre Red Quiral",
+      "unlock_facility_id": "fac-lake-knot",
+      "unlock_connection_level": 4.0,
+      "is_directors_cut": true,
+      "description": "Automóvil deportivo de alto rendimiento diseñado para recorrer autopistas reconstruidas a máxima velocidad."
+    }
+  ],
+  "threats": [
+    {
+      "id": "thr-bt-gazer",
+      "name": "Ente Varado Acechador (Gazer)",
+      "category": "bt_gazer",
+      "danger_level": "medium",
+      "regions": [
+        "eastern",
+        "central",
+        "western"
+      ],
+      "behavior": "Flota invisible unido al suelo por un cordón umbilical; solo es visible cuando el Odradek escanea o Sam permanece inmóvil. Al detectar ruido o respiración, arrastra a la víctima hacia el alquitrán.",
+      "weaknesses": [
+        "Granada hemática",
+        "Armas con munición de sangre de Sam",
+        "Sigilo manteniendo la respiración"
+      ],
+      "effective_equipment_ids": [
+        "eq-hematic-grenade"
+      ],
+      "chiral_crystal_reward": 45
+    },
+    {
+      "id": "thr-bt-catcher",
+      "name": "Ente Varado Cazador (Catcher Cuadrúpedo)",
+      "category": "bt_catcher",
+      "danger_level": "high",
+      "regions": [
+        "eastern",
+        "central",
+        "western"
+      ],
+      "behavior": "Emerge de un cráter de alquitrán negro con forma felina cuando los BTs comunes atrapan a un portador. Embiste rápidamente y provoca vacíos si devora al objetivo.",
+      "weaknesses": [
+        "Impactos directos de granadas hemáticas",
+        "Fuego continuo con armas hemáticas",
+        "Terreno elevado"
+      ],
+      "effective_equipment_ids": [
+        "eq-hematic-grenade"
+      ],
+      "chiral_crystal_reward": 550
+    },
+    {
+      "id": "thr-bt-whale",
+      "name": "Ente Varado Gigante (Ballena Quiral de Higgs)",
+      "category": "bt_boss",
+      "danger_level": "extreme",
+      "regions": [
+        "western"
+      ],
+      "behavior": "Coloso aéreo y marino invocado en Edge Knot City. Lanza proyectiles de alquitrán y genera olas de Declive con puntos débiles dorados.",
+      "weaknesses": [
+        "Ataques a la boca y núcleos dorados con armamento hemático",
+        "Movilidad continua con exoesqueleto"
+      ],
+      "effective_equipment_ids": [
+        "eq-hematic-grenade",
+        "eq-power-skeleton"
+      ],
+      "chiral_crystal_reward": 1800
+    },
+    {
+      "id": "thr-mule",
+      "name": "MULA (MULE)",
+      "category": "mule",
+      "danger_level": "medium",
+      "regions": [
+        "eastern",
+        "central"
+      ],
+      "behavior": "Antiguos portadores adictos al síndrome de entrega. Patrullan campamentos con escáneres de carga, lanzas eléctricas y camionetas para robar mercancía sin matar.",
+      "weaknesses": [
+        "Boleadora (inmoviliza al instante)",
+        "Pistola Máser (aturdimiento eléctrico)",
+        "Combate cuerpo a cuerpo con hebra"
+      ],
+      "effective_equipment_ids": [
+        "eq-bola-gun",
+        "eq-maser-gun",
+        "eq-power-skeleton"
+      ],
+      "chiral_crystal_reward": 0
+    },
+    {
+      "id": "thr-homo-demens",
+      "name": "Terrorista Homo Demens",
+      "category": "homo_demens",
+      "danger_level": "high",
+      "regions": [
+        "central",
+        "western"
+      ],
+      "behavior": "Fuerza extremista armada con rifles letales que busca destruir la UCA e impedir la conexión de la Red Quiral, provocando vacíos intencionalmente.",
+      "weaknesses": [
+        "Neutralización no letal a distancia",
+        "Inmovilización con Boleadora",
+        "Vehículos blindados para cruce rápido"
+      ],
+      "effective_equipment_ids": [
+        "eq-bola-gun",
+        "eq-maser-gun",
+        "eq-reverse-trike"
+      ],
+      "chiral_crystal_reward": 0
+    }
+  ]
+}

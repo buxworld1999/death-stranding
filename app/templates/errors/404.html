@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import hero_banner %}
+
+{% block title %}Error {{ error_code | default(404) }}{% endblock %}
+
+{% block hero %}
+  {{ hero_banner("ALERTA DE NODO BRIDGES", error_title | default("RECURSO NO LOCALIZADO"), error_message) }}
+{% endblock %}
+
+{% block content %}
+<div class="panel panel-highlight" style="text-align: center; padding: 2.2rem;">
+  <p style="font-size: 2.8rem; font-weight: 700; margin: 0; color: var(--chiral-gold);">
+    {{ error_code | default(404) }}
+  </p>
+  <p style="color: var(--text-muted); margin: 0.75rem 0 1.4rem;">
+    El escáner Odradek no encontró datos válidos en la coordenada solicitada.
+  </p>
+  <a href="{{ url_for('dashboard_web.index') }}" class="btn">Volver al Panel Central UCA</a>
+</div>
+{% endblock %}

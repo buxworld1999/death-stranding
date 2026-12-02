@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import hero_banner, danger_badge %}
+
+{% block title %}{{ threat.name }}{% endblock %}
+
+{% block hero %}
+  {{ hero_banner(
+      (threat.category | threat_category_es) ~ " // RECOMPENSA " ~ threat.chiral_crystal_reward ~ " CRISTALES",
+      threat.name,
+      threat.behavior,
+      url_for('threats_web.list_view'),
+      "← Volver a Amenazas"
+  ) }}
+{% endblock %}
+
+{% block content %}
+<div class="grid-2">
+  <section class="panel panel-highlight">
+    <h2 class="section-title">
+      <span>Debilidades y Zonas de Actividad</span>
+      <a href="{{ url_for('threats_api.get_threat', threat_id=threat.id) }}" target="_blank" rel="noopener" class="badge badge-gold">JSON API</a>
+    </h2>
+    <div style="margin-bottom: 1rem;">
+      {{ danger_badge(threat.danger_level) }}
+      {% for reg in threat.regions %}
+        <span class="badge badge-muted">{{ reg | region_es }}</span>
+      {% endfor %}
+    </div>
+
+    <h3 style="font-size: 0.95rem;">Puntos Débiles Confirmados</h3>
+    <ul style="padding-left: 1.2rem; margin: 0.4rem 0 0;">
+      {% for weak in threat.weaknesses %}
+        <li>{{ weak }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">Equipamiento Recomendado ({{ effective_equipment | length }})</h2>
+    {% for eq in effective_equipment %}
+      <div style="padding: 0.75rem 0; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <a href="{{ url_for('equipment_web.detail_view', equipment_id=eq.id) }}"><strong>{{ eq.name }}</strong></a>
+          <div class="card-meta">{{ eq.category | category_es }} · Nivel {{ eq.level }}</div>
+        </div>
+        {% if eq.is_directors_cut %}
+          <span class="badge badge-gold">Director's Cut</span>
+        {% endif %}
+      </div>
+    {% else %}
+      <p class="card-meta">Sin equipamiento específico vinculado.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

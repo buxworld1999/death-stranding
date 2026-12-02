@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import hero_banner, chiral_badge, star_meter, empty_state, pagination_bar %}
+
+{% block title %}Instalaciones de la Red Quiral{% endblock %}
+
+{% block hero %}
+  {{ hero_banner(
+      "NODOS Y TERMINALES DE LAS UCA",
+      "Ciudades Knot, Centros y Preppers",
+      "Supervisa el estado de conexión a la Red Quiral, ancho de banda aportado y recompensas por nivel de estrellas."
+  ) }}
+{% endblock %}
+
+{% block content %}
+<form method="get" action="{{ url_for('facilities_web.list_view') }}" class="filter-bar">
+  <div class="form-group">
+    <label for="search">Buscar nodo</label>
+    <input id="search" type="text" name="search" value="{{ filters.search }}" placeholder="Nombre o contacto...">
+  </div>
+  <div class="form-group">
+    <label for="region">Región</label>
+    <select id="region" name="region">
+      <option value="">Todas</option>
+      <option value="eastern" {% if filters.region == "eastern" %}selected{% endif %}>Región Este</option>
+      <option value="central" {% if filters.region == "central" %}selected{% endif %}>Región Central</option>
+      <option value="western" {% if filters.region == "western" %}selected{% endif %}>Región Oeste</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="type">Tipo de instalación</label>
+    <select id="type" name="type">
+      <option value="">Todos</option>
+      {% for key, label in facility_type_labels.items() %}
+        <option value="{{ key }}" {% if filters.type == key %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="connected">Red Quiral</label>
+    <select id="connected" name="connected">
+      <option value="">Todas</option>
+      <option value="true" {% if filters.connected == "true" %}selected{% endif %}>Conectadas</option>
+      <option value="false" {% if filters.connected == "false" %}selected{% endif %}>Aisladas</option>
+    </select>
+  </div>
+  <div style="display: flex; gap: 0.5rem;">
+    <button type="submit" class="btn">Filtrar</button>
+    <a href="{{ url_for('facilities_web.list_view') }}" class="btn btn-ghost">Limpiar</a>
+  </div>
+</form>
+
+{% if facilities %}
+  <div class="grid-3">
+    {% for fac in facilities %}
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <span class="badge badge-muted">{{ fac.type | facility_type_es }}</span>
+            {{ chiral_badge(fac.chiral_network_connected) }}
+          </div>
+          <h2 class="card-title" style="margin-top: 0.65rem;">
+            <a href="{{ url_for('facilities_web.detail_view', facility_id=fac.id) }}">{{ fac.name }}</a>
+          </h2>
+          <p class="card-meta" style="margin: 0.25rem 0 0.55rem;">
+            {{ fac.region | region_es }} · Contacto: <strong>{{ fac.contact_name }}</strong>
+          </p>
+          <p style="font-size: 0.88rem; margin: 0 0 0.6rem;">{{ fac.description }}</p>
+          {{ star_meter(fac.connection_level) }}
+        </div>
+        <div style="border-top: 1px solid var(--border-subtle); padding-top: 0.65rem; display: flex; justify-content: space-between; align-items: center;">
+          <span class="card-meta">Ancho de banda: <strong>{{ fac.chiral_bandwidth_provided }}</strong></span>
+          <a href="{{ url_for('facilities_web.detail_view', facility_id=fac.id) }}" style="font-size: 0.85rem;">Gestionar →</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  {{ empty_state("Sin instalaciones encontradas", "No hay nodos que coincidan con el filtro seleccionado.", url_for('facilities_web.list_view')) }}
+{% endif %}
+
+{{ pagination_bar(meta, "facilities_web.list_view", filters) }}
+{% endblock %}
